@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.local
+
+# Runtime data (SQLite database, fallback logs)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.jsonl
+logs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
