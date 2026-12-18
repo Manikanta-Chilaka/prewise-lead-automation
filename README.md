@@ -50,6 +50,8 @@ cd C:\Users\chila\prewise-lead-automation
 
 # 1. Scripted end-to-end demo (in-process, mock LLM, throwaway database)
 python demo.py
+#    add --pause to wait for Enter between sections (useful for recording)
+python demo.py --pause
 
 # 2. Run the test suite
 python -m pytest
@@ -244,5 +246,6 @@ All settings are environment variables or `.env` entries (see `.env.example`):
 - [`docs/evaluation_report.md`](docs/evaluation_report.md) - dataset, results, failure analysis, caveats
 - [`docs/reflection.md`](docs/reflection.md) - trade-offs, what I would improve next
 - [`docs/demo_script.md`](docs/demo_script.md) - 7-minute walkthrough for an interview
+- [`docs/video_script.md`](docs/video_script.md) - 4-minute recorded demo script (Hot, Warm, Cold, adversarial)
 - [`docs/interview_guide.md`](docs/interview_guide.md) - 30 likely interview questions with answers
 - [`docs/module_guide.md`](docs/module_guide.md) - file-by-file guide to the codebase

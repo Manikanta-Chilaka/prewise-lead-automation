@@ -5,10 +5,12 @@ SQLite database in deterministic mock LLM mode. No API keys, no running
 server and no network access are required.
 
     python demo.py
+    python demo.py --pause   # waits for Enter between sections (for screen recording)
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -78,10 +80,16 @@ WARM_PAYLOAD = {
 
 
 class DemoRunner:
-    def __init__(self, client: TestClient) -> None:
+    def __init__(self, client: TestClient, *, pause: bool = False) -> None:
         self.client = client
+        self.pause = pause
         self.checks_passed = 0
         self.checks_failed = 0
+
+    def wait_for_enter(self, label: str = "") -> None:
+        if self.pause:
+            prompt = f"-- press Enter for {label} --" if label else "-- press Enter to continue --"
+            input(f"\n{prompt}")
 
     def check(self, label: str, condition: bool) -> None:
         if condition:
@@ -92,6 +100,8 @@ class DemoRunner:
             print(f"      CHECK FAIL : {label}")
 
     def section(self, index: int, total: int, title: str) -> None:
+        if index > 1:
+            self.wait_for_enter("next section")
         print()
         print(f"[{index}/{total}] {title}")
         print("-" * (len(title) + 10))
@@ -122,12 +132,20 @@ class DemoRunner:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Scripted end-to-end demo of the AI Lead Automation System.")
+    parser.add_argument(
+        "--pause",
+        action="store_true",
+        help="wait for Enter between sections (useful for screen recording)",
+    )
+    args = parser.parse_args()
+
     print("=" * 78)
     print("Prewise AI Lead Automation - scripted end-to-end demo")
     print("=" * 78)
 
     with TestClient(app) as client:
-        runner = DemoRunner(client)
+        runner = DemoRunner(client, pause=args.pause)
         health = client.get("/health").json()
         print(f"health: status={health['status']} llm_mode={health['llm_mode']} "
               f"model={health['llm_model']} prompt_version={health['prompt_version']} "
@@ -336,6 +354,7 @@ def main() -> int:
         )
 
         # ------------------------------------------------------------------
+        runner.wait_for_enter("manual actions")
         print()
         print("=" * 78)
         print("Manual actions and error envelopes")
@@ -363,6 +382,7 @@ def main() -> int:
                      and missing.json()["error"]["code"] == "lead_not_found")
 
         # ------------------------------------------------------------------
+        runner.wait_for_enter("pipeline snapshot")
         print()
         print("=" * 78)
         print("Pipeline snapshot (GET /leads)")
